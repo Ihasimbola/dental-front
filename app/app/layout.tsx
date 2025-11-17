@@ -7,7 +7,7 @@ export default function AppLayout({
   return (
     <main className="ml-[205px]">
       <Sidebar />
-      <div className="px-4 pt-3">
+      <div className="px-5 mt-2">
         <TopBar />
         <div className="mt-4 p-4">{children}</div>
       </div>
