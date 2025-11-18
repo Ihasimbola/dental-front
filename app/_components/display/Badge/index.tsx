@@ -1,5 +1,5 @@
 import { cva, VariantProps } from "class-variance-authority";
-import React, { HTMLAttributes } from "react";
+import { HTMLAttributes } from "react";
 import AppText from "../AppText";
 import { cn } from "@/lib/utils";
 

@@ -22,7 +22,6 @@ export const rdvs = [
         motif: "Carie dentaire",
         motifDesc: "Traitement des 3 dents affecter par la carie dentaire",
       },
-      
     ],
   },
   {
@@ -115,4 +114,19 @@ export const rdvs = [
       },
     ],
   },
+];
+
+export const months = [
+  "Janvier",
+  "Fevrier",
+  "Mars",
+  "Avril",
+  "Mai",
+  "Juin",
+  "Juillet",
+  "Aout",
+  "Septembre",
+  "Octobre",
+  "Novembre",
+  "Decembre",
 ];

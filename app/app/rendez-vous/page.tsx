@@ -1,40 +1,91 @@
+"use client";
+
+import { months, rdvs } from "./data";
+import RdvBlocList from "../../_components/pages/rendez-vous/RendezVousBlocList";
 import AppText from "@/app/_components/display/AppText";
-import RendezVous from "@/app/_components/pages/rendez-vous/Rendez-vous";
-import { CalendarDaysIcon } from "lucide-react";
-import { rdvs } from "./data";
-import { RDVStatusEnum } from "@/app/_components/display/Badge";
+import { AppButton } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Check } from "lucide-react";
+import { useState } from "react";
 
 export default function Page() {
+  const [filterActive, setFilterActive] = useState<
+    "bubble" | "byMonth" | "now"
+  >("now");
   return (
     <div className="p-4">
+      <div className="flex flex-col gap-2 lg:flex-row lg:gap-7 items-baseline">
+        <AppText weight="semibold">Filtrer par:</AppText>
+        <AppButton
+          variant="outline"
+          className={`rounded-[20px] hover:bg-gray1 ${
+            filterActive === "now" ? "bg-gray1 text-white" : ""
+          }`}
+          name="now"
+          onClick={() => setFilterActive("now")}
+        >
+          Aujourd'hui
+        </AppButton>
+        <div className="flex gap-1 items-center">
+          <AppButton
+            variant="outline"
+            className={`rounded-[20px] hover:bg-gray1 hover:text-white ${
+              filterActive === "bubble" ? "bg-gray1 text-white" : ""
+            }`}
+            name="bubble"
+            onClick={() => setFilterActive("bubble")}
+          >
+            Dans les
+          </AppButton>
+          <Input placeholder="7" className="w-[45px]" />
+          <AppText>Jours</AppText>
+          <AppButton className="bg-gray1 hover:bg-black">
+            <Check color="white" />
+          </AppButton>
+        </div>
+        <div className="flex gap-2">
+          <AppButton
+            variant="outline"
+            className={`rounded-[20px] hover:bg-gray1 ${
+              filterActive === "byMonth" ? "bg-gray1 text-white" : ""
+            }`}
+            name="byMonth"
+            onClick={() => setFilterActive("byMonth")}
+          >
+            Par mois
+          </AppButton>
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Mois" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {months.map((month, idx) => (
+                  <SelectItem key={month} value={idx.toString()}>
+                    {month}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <Input placeholder="2025" className="w-[70px]" />
+          <AppButton className="bg-gray1 hover:bg-black">
+            <Check color="white" />
+          </AppButton>
+        </div>
+      </div>
+
       {rdvs.map((rdv, idx) => (
         <RdvBlocList data={rdv.data} date={rdv.date} key={`rdv-${idx}`} />
       ))}
-    </div>
-  );
-}
-
-function RdvBlocList(props: (typeof rdvs)[0]) {
-  const { date, data } = props;
-
-  return (
-    <div className="mt-6">
-      <div className="flex gap-2 items-center mb-3 sticky top-0 z-10 bg-white/80">
-        <CalendarDaysIcon />
-        <AppText weight="bold">{date}</AppText>
-      </div>
-      <div className="flex flex-col gap-4">
-        {data.map((rdv, idx) => (
-          <RendezVous
-            key={`rdv-${idx}`}
-            time={rdv.time}
-            motif={rdv.motif}
-            motifDesc={rdv.motifDesc}
-            patient={rdv.patient}
-            status={rdv.status as keyof typeof RDVStatusEnum}
-          />
-        ))}
-      </div>
     </div>
   );
 }
