@@ -5,9 +5,11 @@ import {
   Layers,
   LayoutDashboard,
   LogOut,
+  TextAlignJustify,
   User,
+  X,
 } from "lucide-react";
-import React, { JSX } from "react";
+import { JSX, useState } from "react";
 import AppText from "../../display/AppText";
 import AppLogo from "../../icons/AppLogo";
 import Link from "next/link";
@@ -38,15 +40,54 @@ const sidebarData = [
 
 function Sidebar() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <nav className="bg-white flex flex-col justify-between h-screen w-[205px] p-4 fixed top-0 left-0 rounded-xl m-2 shadow-md">
-      <div>
+    <nav
+      className={`
+        bg-white lg:flex lg:flex-col lg:justify-between lg:h-screen lg:w-[205px] p-4 lg:fixed top-0 lg:left-0 lg:rounded-xl lg:m-2 lg:shadow-md
+        
+      `}
+    >
+      {/* MOBILE NAV */}
+      <div className="lg:hidden flex justify-between items-center">
         <Link href="/app" className="flex items-center gap-4">
           <AppLogo />
           <AppText as="h1" size="2xl" weight="bold">
             Dental App
           </AppText>
+        </Link>
+
+        <div className={`w-fit`} onClick={() => setIsOpen(true)}>
+          <TextAlignJustify />
+        </div>
+      </div>
+
+      <div
+        className={`
+          fixed top-0 left-0 w-screen h-screen lg:h-fit bg-white lg:w-fit lg:block lg:static
+          lg:translate-x-0 transition-transform duration-300 ease-out
+          ${isOpen ? "translate-x-0" : "translate-x-full"}
+          `}
+      >
+        <Link
+          href="#"
+          className="flex items-center justify-between gap-4 pt-4 px-4 lg:pt-0 lg:px-0"
+        >
+          <div className="flex gap-4">
+            <AppLogo />
+            <AppText as="h1" size="2xl" weight="bold">
+              Dental App
+            </AppText>
+          </div>
+          <div
+            onClick={(e) => {
+              setIsOpen(false);
+            }}
+            className="lg:hidden"
+          >
+            <X />
+          </div>
         </Link>
 
         <ul className="flex flex-col gap-4 mt-12 pl-2">
@@ -57,12 +98,19 @@ function Sidebar() {
               label={item.label}
               link={item.link}
               pathname={pathname}
+              setIsOpen={setIsOpen}
             />
           ))}
         </ul>
+
+        {/* LOGOUT RESPONSIVE */}
+        <Link href="#" className="lg:hidden flex items-center gap-4 pl-5 mt-5">
+          <LogOut />
+          <AppText weight="bold">Déconnexion</AppText>
+        </Link>
       </div>
 
-      <Link href="#" className="flex items-center gap-4 pl-2">
+      <Link href="#" className="hidden lg:flex items-center gap-4 pl-2">
         <LogOut />
         <AppText weight="bold">Déconnexion</AppText>
       </Link>
@@ -75,7 +123,11 @@ function SidebarItem({
   label,
   link,
   pathname,
-}: (typeof sidebarData)[0] & { pathname: string }) {
+  setIsOpen,
+}: (typeof sidebarData)[0] & {
+  pathname: string;
+  setIsOpen: (value: boolean) => void;
+}) {
   return (
     <li
       className={`flex gap-3 items-center transition-all duration-200 p-3 rounded ${
@@ -87,6 +139,7 @@ function SidebarItem({
         <AppText
           weight="semibold"
           color={pathname.includes(link) ? "primary" : "black"}
+          onClick={() => setIsOpen(false)}
         >
           {label}
         </AppText>

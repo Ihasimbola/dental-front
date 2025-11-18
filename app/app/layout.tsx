@@ -5,7 +5,7 @@ export default function AppLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <main className="ml-[205px]">
+    <main className="lg:ml-[205px]">
       <Sidebar />
       <div className="px-5 mt-2">
         <TopBar />
