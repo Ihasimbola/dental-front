@@ -9,7 +9,9 @@ export default function AppLayout({
       <Sidebar />
       <div className="px-5 mt-2">
         <TopBar />
-        <div className="mt-4 p-4">{children}</div>
+        <div className="mt-4 bg-white rounded-2xl shadow-md h-[calc(100vh-94px)] overflow-y-scroll">
+          {children}
+        </div>
       </div>
     </main>
   );
