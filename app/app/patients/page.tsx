@@ -5,6 +5,7 @@ import { patients } from "./data";
 import { PlusIcon, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { AppButton } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function Page() {
   return (
@@ -27,10 +28,12 @@ export default function Page() {
             />
           </div>
 
-          <AppButton>
-            <PlusIcon />
-            Nouveau patient
-          </AppButton>
+          <Link href="patients/create">
+            <AppButton>
+              <PlusIcon />
+              Nouveau patient
+            </AppButton>
+          </Link>
         </div>
         <div className="mt-5 flex flex-col xl:grid grid-cols-2 gap-6">
           {patients.map((patient, idx) => (
