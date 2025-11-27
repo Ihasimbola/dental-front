@@ -13,13 +13,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Check } from "lucide-react";
+import { Check, PlusIcon } from "lucide-react";
 import { useState } from "react";
 
 export default function Page() {
   const [filterActive, setFilterActive] = useState<
     "bubble" | "byMonth" | "now"
   >("now");
+
   return (
     <div className="p-4">
       <div className="flex flex-col gap-2 lg:flex-row lg:gap-7 items-baseline">
@@ -81,6 +82,13 @@ export default function Page() {
             <Check color="white" />
           </AppButton>
         </div>
+      </div>
+
+      <div className="md:text-right mt-4">
+        <AppButton variant="default" className="hover:cursor-pointer">
+          <PlusIcon />
+          Creer un Rendez-vous
+        </AppButton>
       </div>
 
       {rdvs.map((rdv, idx) => (

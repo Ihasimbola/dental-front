@@ -50,7 +50,10 @@ function AppButton({
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(
+        buttonVariants({ variant, size, className }),
+        "hover:cursor-pointer active:brightness-80"
+      )}
       {...props}
     />
   );

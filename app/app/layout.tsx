@@ -7,9 +7,9 @@ export default function AppLayout({
   return (
     <main className="lg:ml-[205px]">
       <Sidebar />
-      <div className="px-5 mt-2">
+      <div className="px-2 lg:pl-5 pr-2 mt-2">
         <TopBar />
-        <div className="mt-4 bg-white rounded-2xl shadow-md h-[calc(100vh-94px)] overflow-y-scroll">
+        <div className="mt-4 bg-white rounded-2xl shadow-md lg:h-[calc(100vh-94px)] h-[calc(100vh-157px)] overflow-y-scroll">
           {children}
         </div>
       </div>
