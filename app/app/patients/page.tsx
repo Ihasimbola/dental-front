@@ -6,14 +6,16 @@ import { PlusIcon, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { AppButton } from "@/components/ui/button";
 import Link from "next/link";
+import ContentTitle from "@/app/_components/common/ContentTitle";
 
 export default function Page() {
   return (
     <div>
       <ContentContainer>
-        <AppText weight="semibold" size="lg">
-          Liste de vos patients
-        </AppText>
+        <ContentTitle
+          title="Liste de vos patients"
+          description="Vous pouvez editer, supprimer et voir le resultat de diagnostic pour chaque patient."
+        />
         <div className="flex flex-col gap-2 md:flex-row justify-between">
           <div className="relative mt-1">
             <Search
@@ -28,14 +30,14 @@ export default function Page() {
             />
           </div>
 
-          <Link href="patients/create">
+          <Link href="patients/create" prefetch={true}>
             <AppButton>
               <PlusIcon />
               Nouveau patient
             </AppButton>
           </Link>
         </div>
-        <div className="mt-5 flex flex-col xl:grid grid-cols-2 gap-6">
+        <div className="mt-6 flex flex-col xl:grid grid-cols-2 gap-6">
           {patients.map((patient, idx) => (
             <Patient
               patient={patient.patient}

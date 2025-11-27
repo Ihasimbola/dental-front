@@ -1,4 +1,5 @@
 import ContentContainer from "@/app/_components/common/ContentContainer";
+import ContentTitle from "@/app/_components/common/ContentTitle";
 import AppText from "@/app/_components/display/AppText";
 import { AppButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import {
   BarChart,
   House,
   Inbox,
+  Pen,
   Phone,
   Plus,
   User,
@@ -19,14 +21,10 @@ function Page({}: Props) {
   return (
     <div>
       <ContentContainer>
-        <div>
-          <AppText weight="semibold" size="lg">
-            Nouveau patient
-          </AppText>
-          <AppText size="sm" weight="light" color="gray1">
-            Veuiller remplir les champs ci-dessous
-          </AppText>
-        </div>
+        <ContentTitle
+          title="Nouveau Patient"
+          description="Veuiller remplir les champs ci-dessous"
+        />
 
         <form className="flex flex-col gap-4 mt-2">
           <div className="flex flex-col lg:flex-row gap-4">
@@ -106,6 +104,53 @@ function Page({}: Props) {
               <Plus />
               Ajouter
             </AppButton>
+          </div>
+
+          <div className="mt-4">
+            <AppText weight="semibold">
+              {`Premier rendez-vous avec le Patient (pas obligatoire)`}
+            </AppText>
+
+            <div className="flex flex-col gap-4 mt-2">
+              <div className="flex flex-col lg:flex-row gap-4">
+                <div className="relative flex-1 border rounded-sm p-1">
+                  <input
+                    type="date"
+                    placeholder="Date du rendez-vous"
+                    className="pl-8 text-gray2"
+                  />
+                </div>
+                <div className="relative flex-1 border rounded-sm p-1">
+                  <input
+                    type="time"
+                    placeholder="numero de telephone"
+                    className="pl-8 text-gray2"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col lg:flex-row gap-4">
+                <div className="relative flex-1">
+                  <Pen
+                    size="20px"
+                    className="absolute top-[50%] left-2 translate-y-[-50%]"
+                    color="var(--color-gray1)"
+                  />
+                  <Input placeholder="motif" className="pl-8 text-gray2" />
+                </div>
+                <div className="relative flex-1">
+                  <Pen
+                    size="20px"
+                    className="absolute top-[50%] left-2 translate-y-[-50%]"
+                    color="var(--color-gray1)"
+                  />
+                  <Input
+                    placeholder="Description"
+                    className="pl-8 text-gray2"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </form>
       </ContentContainer>

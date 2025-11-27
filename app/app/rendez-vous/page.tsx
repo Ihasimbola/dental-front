@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Check, PlusIcon } from "lucide-react";
 import { useState } from "react";
+import ContentTitle from "@/app/_components/common/ContentTitle";
 
 export default function Page() {
   const [filterActive, setFilterActive] = useState<
@@ -23,7 +24,11 @@ export default function Page() {
 
   return (
     <div className="p-4">
-      <div className="flex flex-col gap-2 lg:flex-row lg:gap-7 items-baseline">
+      <ContentTitle
+        title="Liste de vos Rendez-vous"
+        description="Suivre les etats de chaque rendez-vous de vos patients"
+      />
+      <div className="flex flex-col gap-2 lg:flex-row lg:gap-7 items-baseline mt-4">
         <AppText weight="semibold">Filtrer par:</AppText>
         <AppButton
           variant="outline"
