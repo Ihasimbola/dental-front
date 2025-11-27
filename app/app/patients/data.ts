@@ -8,7 +8,8 @@ export const patients =  [
     phone: "033 56 965 78",
     address: "LTP Alarobia bat e N 1",
     email: "ihasina@gmail.com",
-    createdAt: "2025-11-27T07:17:21.760Z"
+    createdAt: "2025-11-27T07:17:21.760Z",
+    gender: "Homme"
   },
   {
     patient: {
@@ -19,7 +20,8 @@ export const patients =  [
     phone: "033 56 965 78",
     address: "LTP Alarobia bat e N 1",
     email: "ihasina@gmail.com",
-    createdAt: "2025-11-27T07:17:21.760Z"
+    createdAt: "2025-11-27T07:17:21.760Z",
+    gender: "Femme"
   },
   {
     patient: {
@@ -30,7 +32,8 @@ export const patients =  [
     phone: "033 56 965 78",
     address: "LTP Alarobia bat e N 1",
     email: "ihasina@gmail.com",
-    createdAt: "2025-11-27T07:17:21.760Z"
+    createdAt: "2025-11-27T07:17:21.760Z",
+    gender: "Homme"
   },
   {
     patient: {
@@ -41,7 +44,8 @@ export const patients =  [
     phone: "033 56 965 78",
     address: "LTP Alarobia bat e N 1",
     email: "ihasina@gmail.com",
-    createdAt: "2025-11-27T07:17:21.760Z"
+    createdAt: "2025-11-27T07:17:21.760Z",
+    gender: "Femme"
   },
   {
     patient: {
@@ -52,7 +56,8 @@ export const patients =  [
     phone: "033 56 965 78",
     address: "LTP Alarobia bat e N 1",
     email: "ihasina@gmail.com",
-    createdAt: "2025-11-27T07:17:21.760Z"
+    createdAt: "2025-11-27T07:17:21.760Z",
+    gender: "Homme"
   },
   {
     patient: {
@@ -63,7 +68,8 @@ export const patients =  [
     phone: "033 56 965 78",
     address: "LTP Alarobia bat e N 1",
     email: "ihasina@gmail.com",
-    createdAt: "2025-11-27T07:17:21.760Z"
+    createdAt: "2025-11-27T07:17:21.760Z",
+    gender: "Femme"
   },
   {
     patient: {
@@ -74,6 +80,7 @@ export const patients =  [
     phone: "033 56 965 78",
     address: "LTP Alarobia bat e N 1",
     email: "ihasina@gmail.com",
-    createdAt: "2025-11-27T07:17:21.760Z"
+    createdAt: "2025-11-27T07:17:21.760Z",
+    gender: "Femme"
   }
 ]

@@ -32,7 +32,7 @@ export default function Page() {
             Nouveau patient
           </AppButton>
         </div>
-        <div className="mt-5 flex flex-col lg:grid grid-cols-2 gap-4">
+        <div className="mt-5 flex flex-col xl:grid grid-cols-2 gap-6">
           {patients.map((patient, idx) => (
             <Patient
               patient={patient.patient}
@@ -41,6 +41,7 @@ export default function Page() {
               createdAt={patient.createdAt}
               email={patient.email}
               phone={patient.phone}
+              gender={patient.gender as "Homme" | "Femme"}
               key={`patient-${idx}`}
             />
           ))}

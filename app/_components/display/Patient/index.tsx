@@ -12,26 +12,26 @@ interface Props {
   phone: string;
   email: string;
   createdAt: string;
+  gender: "Homme" | "Femme";
 }
 
 function Patient(props: Props) {
-  const { patient, age, address, phone, email, createdAt } = props;
+  const { patient, age, address, phone, email, createdAt, gender } = props;
 
   return (
-    <div className="px-5 py-3 lg:flex justify-between gap-20 rounded-md border border-gray3 w-full relative">
-      {/* <div className="absolute flex gap-2 top-2 left-2 bg-white/80">
-        <Pen color="var(--color-black)" size="22px" />
-        <Trash2 color="var(--color-red)" size="22px" />
-      </div> */}
+    <div className="px-4 py-3 lg:flex justify-between gap-20 rounded-md border border-gray3 w-full relative">
       <div>
-        <div className="flex gap-2 items-center">
-          <User color="var(--color-primary)" />
+        <div className="flex gap-3 items-center">
+          <div className="p-4 rounded-full bg-slate-100">
+            <User color="var(--color-primary)" />
+          </div>
           <div className="">
             <div className="flex gap-1">
               <AppText weight="semibold">{patient.firstname}</AppText>
               <AppText weight="semibold">{patient.lastname}</AppText>
             </div>
             <AppText weight="extralight">{age} ans</AppText>
+            <AppText weight="extralight">{gender}</AppText>
           </div>
         </div>
         <div className="mt-3">

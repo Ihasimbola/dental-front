@@ -87,7 +87,7 @@ export default function Page() {
       <div className="md:text-right mt-4">
         <AppButton variant="default" className="hover:cursor-pointer">
           <PlusIcon />
-          Creer un Rendez-vous
+          Nouveau Rendez-vous
         </AppButton>
       </div>
 
