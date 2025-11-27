@@ -4,6 +4,14 @@ import AppText from "@/app/_components/display/AppText";
 import { AppButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+  Select,
+  SelectContent,
+  SelectValue,
+  SelectTrigger,
+  SelectGroup,
+  SelectItem,
+} from "@/components/ui/select";
+import {
   ArrowLeft,
   BarChart,
   House,
@@ -57,17 +65,32 @@ function Page({}: Props) {
               <Input placeholder="email" className="pl-8 text-gray2" />
             </div>
 
-            <div className="relative flex-1">
-              <BarChart
-                size="20px"
-                className="absolute top-[50%] left-2 translate-y-[-50%]"
-                color="var(--color-gray1)"
-              />
-              <Input
-                placeholder="age"
-                type="number"
-                className="pl-8 text-gray2"
-              />
+            <div className="flex flex-1 gap-2">
+              <div className="relative flex-1">
+                <BarChart
+                  size="20px"
+                  className="absolute top-[50%] left-2 translate-y-[-50%]"
+                  color="var(--color-gray1)"
+                />
+                <Input
+                  placeholder="age"
+                  type="number"
+                  className="pl-8 text-gray2"
+                />
+              </div>
+              <div className="flex-1">
+                <Select>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Genre" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="HOMME">Homme</SelectItem>
+                      <SelectItem value="FEMME">Femme</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
           </div>
 
