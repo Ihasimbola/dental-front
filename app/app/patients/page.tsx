@@ -2,6 +2,9 @@ import ContentContainer from "@/app/_components/common/ContentContainer";
 import AppText from "@/app/_components/display/AppText";
 import Patient from "@/app/_components/display/Patient";
 import { patients } from "./data";
+import { PlusIcon, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { AppButton } from "@/components/ui/button";
 
 export default function Page() {
   return (
@@ -10,7 +13,26 @@ export default function Page() {
         <AppText weight="semibold" size="lg">
           Liste de vos patients
         </AppText>
-        <div className="mt-4 flex flex-col lg:grid grid-cols-2 gap-4">
+        <div className="flex flex-col gap-2 md:flex-row justify-between">
+          <div className="relative mt-1">
+            <Search
+              color="var(--color-gray2)"
+              size="18px"
+              className="absolute left-2 top-[50%] translate-y-[-50%]"
+            />
+            <Input
+              placeholder="Recherche par nom et email..."
+              name="search"
+              className="pl-8 text-gray1 md:w-[350px]"
+            />
+          </div>
+
+          <AppButton>
+            <PlusIcon />
+            Nouveau patient
+          </AppButton>
+        </div>
+        <div className="mt-5 flex flex-col lg:grid grid-cols-2 gap-4">
           {patients.map((patient, idx) => (
             <Patient
               patient={patient.patient}
