@@ -1,0 +1,138 @@
+import ContentContainer from "@/app/_components/common/ContentContainer";
+import ContentTitle from "@/app/_components/common/ContentTitle";
+import AppText from "@/app/_components/display/AppText";
+import Teeth, { teeth, teethPerQuadrant } from "@/app/_components/teeth";
+import { User } from "lucide-react";
+import { teethDiagnostic } from "./data";
+
+type Props = {};
+
+async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  return (
+    <ContentContainer>
+      <ContentTitle
+        title="Consultation"
+        description="Regarder, editer ou supprimer le resultat de la consultation faite pour un patient."
+      />
+
+      <div className="mt-5">
+        <AppText className="underline" weight="semibold">
+          Patient
+        </AppText>
+        <div className="flex gap-3 mt-2 items-center border border-gray3 p-3 rounded-md w-fit bg-slate-100/50">
+          <User />
+          <div>
+            <AppText weight="bold">Ihasimbola Andriamihary</AppText>
+            <AppText weight="light">23 ans</AppText>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <AppText className="underline" weight="semibold">
+          Illustration des dents du patient
+        </AppText>
+      </div>
+
+      <div className="mt-5 max-w-screen overflow-x-auto py-4">
+        <div className="flex flex-col xl:flex-row ml-2">
+          <div className="flex items-center">
+            {teethPerQuadrant[0]
+              .slice()
+              .reverse()
+              .map((teethName, idx) => (
+                <div>
+                  <Teeth
+                    name={teethName}
+                    width="74"
+                    height="74"
+                    key={"Q1" + teethName}
+                    teethDiagnostic={teethDiagnostic}
+                    patientId={id}
+                    teethName={teethName}
+                  />
+                </div>
+              ))}
+          </div>
+
+          <div className="flex items-center">
+            {teethPerQuadrant[1].map((teethName, idx) => (
+              <div>
+                <Teeth
+                  name={teethName}
+                  width="74"
+                  height="74"
+                  key={"Q2" + teethName}
+                  teethDiagnostic={teethDiagnostic}
+                  patientId={id}
+                  teethName={teethName}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col xl:flex-row mt-8 ml-2">
+          <div className="flex items-center">
+            {teethPerQuadrant[3]
+              .slice()
+              .reverse()
+              .map((teethName, idx) => (
+                <div>
+                  <Teeth
+                    name={teethName}
+                    width="74"
+                    height="74"
+                    key={"Q4" + teethName}
+                    teethDiagnostic={teethDiagnostic}
+                    patientId={id}
+                    teethName={teethName}
+                  />
+                </div>
+              ))}
+          </div>
+
+          <div className="flex items-center">
+            {teethPerQuadrant[2].map((teethName, idx) => (
+              <div>
+                <Teeth
+                  name={teethName}
+                  width="74"
+                  height="74"
+                  key={"Q3" + teethName}
+                  teethDiagnostic={teethDiagnostic}
+                  patientId={id}
+                  teethName={teethName}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-2">
+          <div className="flex gap-2 items-center">
+            <div className="bg-yellow rounded-full w-4 h-4"></div>
+            <AppText weight="light" size="lg">
+              Dents diagnostiqué
+            </AppText>
+          </div>
+          <div className="flex gap-2 items-center">
+            <div className="bg-green rounded-full w-4 h-4"></div>
+            <AppText weight="light" size="lg">
+              Traitement fini
+            </AppText>
+          </div>
+          <div className="flex gap-2 items-center">
+            <div className="bg-black rounded-xs w-4 h-4"></div>
+            <AppText weight="light" size="lg">
+              Dents arraché
+            </AppText>
+          </div>
+        </div>
+      </div>
+    </ContentContainer>
+  );
+}
+
+export default Page;

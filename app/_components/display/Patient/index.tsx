@@ -1,8 +1,19 @@
-import { Eye, Pen, Trash2, User } from "lucide-react";
+import {
+  BoxIcon,
+  Eye,
+  House,
+  Mail,
+  Pen,
+  Phone,
+  Trash2,
+  User,
+} from "lucide-react";
 import AppText from "../AppText";
 import { AppButton } from "@/components/ui/button";
+import Link from "next/link";
 
 interface Props {
+  id: number;
   patient: {
     firstname: string;
     lastname: string;
@@ -16,7 +27,7 @@ interface Props {
 }
 
 function Patient(props: Props) {
-  const { patient, age, address, phone, email, createdAt, gender } = props;
+  const { patient, age, address, phone, email, createdAt, gender, id } = props;
 
   return (
     <div className="px-4 py-3 lg:flex justify-between gap-20 rounded-md border border-gray3 w-full relative">
@@ -27,17 +38,26 @@ function Patient(props: Props) {
           </div>
           <div className="">
             <div className="flex gap-1">
-              <AppText weight="semibold">{patient.firstname}</AppText>
-              <AppText weight="semibold">{patient.lastname}</AppText>
+              <AppText weight="bold">{patient.firstname}</AppText>
+              <AppText weight="bold">{patient.lastname}</AppText>
             </div>
             <AppText weight="extralight">{age} ans</AppText>
             <AppText weight="extralight">{gender}</AppText>
           </div>
         </div>
         <div className="mt-3">
-          <AppText color="gray1">{email}</AppText>
-          <AppText color="gray1">{phone}</AppText>
-          <AppText color="gray1">{address}</AppText>
+          <div className="flex gap-2 items-center">
+            <Mail size="16px" />
+            <AppText color="gray1">{email}</AppText>
+          </div>
+          <div className="flex gap-2 items-center">
+            <Phone size="16px" />
+            <AppText color="gray1">{phone}</AppText>
+          </div>
+          <div className="flex gap-2 items-center">
+            <House size="16px" />
+            <AppText color="gray1">{address}</AppText>
+          </div>
         </div>
       </div>
 
@@ -50,12 +70,16 @@ function Patient(props: Props) {
           })}`}
         </AppText>
         <div className="flex gap-1 mt-1 lg:mt-0">
-          <AppButton className="font-medium">
-            <Eye />
-          </AppButton>
-          <AppButton variant="outline" className="font-medium">
-            <Pen />
-          </AppButton>
+          <Link href={`patients/consultation/${id}`}>
+            <AppButton className="font-medium">
+              <Eye />
+            </AppButton>
+          </Link>
+          <Link href={`patients/edit/${id}`}>
+            <AppButton variant="outline" className="font-medium">
+              <Pen />
+            </AppButton>
+          </Link>
           <AppButton variant="destructive" className="font-medium">
             <Trash2 />
           </AppButton>

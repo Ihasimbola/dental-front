@@ -1,0 +1,14 @@
+.teethContainer {
+  display: grid;
+  grid-template-rows: 1fr 18px;
+  row-gap: 12px;
+  padding: 8px 0;
+
+  &:hover {
+    outline: 1px solid var(--color-gray2);
+  }
+
+  &:focus {
+    outline: 2px solid var(--color-primary);
+  }
+}

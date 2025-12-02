@@ -41,6 +41,7 @@ export default function Page() {
           {patients.map((patient, idx) => (
             <Patient
               patient={patient.patient}
+              id={patient.id}
               address={patient.address}
               age={patient.age}
               createdAt={patient.createdAt}

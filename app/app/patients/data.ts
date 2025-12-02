@@ -1,5 +1,6 @@
 export const patients =  [
   {
+    id: 1,
     patient: {
       firstname: "Ihasina",
       lastname: "Rasolofondraibe"
@@ -12,6 +13,7 @@ export const patients =  [
     gender: "Homme"
   },
   {
+    id: 2,
     patient: {
       firstname: "Hoby",
       lastname: "Rasolofo"
@@ -24,6 +26,7 @@ export const patients =  [
     gender: "Femme"
   },
   {
+    id: 3,
     patient: {
       firstname: "Ihasina",
       lastname: "Rasolofondraibe"
@@ -36,6 +39,7 @@ export const patients =  [
     gender: "Homme"
   },
   {
+    id: 4,
     patient: {
       firstname: "Vero",
       lastname: "Annick"
@@ -48,6 +52,7 @@ export const patients =  [
     gender: "Femme"
   },
   {
+    id: 5,
     patient: {
       firstname: "Toky",
       lastname: "Niaina"
@@ -60,6 +65,7 @@ export const patients =  [
     gender: "Homme"
   },
   {
+    id: 6,
     patient: {
       firstname: "Fara",
       lastname: "Ramamonjy"
@@ -72,6 +78,7 @@ export const patients =  [
     gender: "Femme"
   },
   {
+    id: 7,
     patient: {
       firstname: "Balika",
       lastname: "Celestine"
