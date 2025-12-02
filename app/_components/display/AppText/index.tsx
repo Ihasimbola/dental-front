@@ -8,11 +8,13 @@ const textVariants = cva("", {
       xs: "text-xs",
       sm: "text-sm",
       lg: "text-lg",
+      md: "text-md",
       xl: "text-xl",
       "2xl": "text-2xl",
     },
     weight: {
       normal: "font-normal",
+      medium: "font-medium",
       thin: "font-thin",
       bold: "font-bold",
       semibold: "font-semibold",
