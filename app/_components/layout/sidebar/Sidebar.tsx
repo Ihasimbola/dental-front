@@ -45,7 +45,7 @@ function Sidebar() {
   return (
     <nav
       className={`
-        bg-white lg:flex lg:flex-col lg:justify-between lg:h-screen lg:w-[205px] p-4 lg:fixed top-0 lg:left-0 lg:rounded-xl lg:m-2 lg:shadow-md
+        bg-white lg:flex lg:flex-col lg:justify-between lg:h-screen lg:w-[205px] p-4 lg:fixed top-0  lg:left-0 lg:rounded-xl lg:m-2 lg:shadow-md
         relative z-20
       `}
     >

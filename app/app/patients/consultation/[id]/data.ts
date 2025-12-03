@@ -1,7 +1,7 @@
-export const teethDiagnostic =  [
+export const dbDiag = [
   {
-    patient: 3,
-    diagnostics: [
+    id: 3,
+     diagnostics: [
       {
         teeth: 12,
         diagnostic: "Malposition des dents",
@@ -9,7 +9,8 @@ export const teethDiagnostic =  [
           name: "Rectification",
           status: "Pending",
         },
-        note: ""
+        note: "",
+        isAbsent: false
       },
       {
         teeth: 14,
@@ -18,15 +19,27 @@ export const teethDiagnostic =  [
           name: "Rectification",
           status: "Pending"
         },
-        note: ""
+        note: "",
+        isAbsent: false
+
       }
     ],
     isDiagnosticated: true,
-    isTreatementFinish: true
+    isTreatementFinish: false
   },
   {
-    patient: 6,
+    id: 6,
     diagnostics: [
+      {
+        teeth: 22,
+        diagnostic: "Dent enlevé",
+        treatement: {
+          name: "Rectification",
+          status: "Pending"
+        },
+        note: "",
+        isAbsent: true
+      },
       {
         teeth: 34,
         diagnostic: "Carie dentaire",
@@ -34,10 +47,16 @@ export const teethDiagnostic =  [
           name: "Rectification",
           status: "Finished"
         },
-        note: ""
-      }
+        note: "",
+        isAbsent: false
+
+      },
     ],
     isDiagnosticated: true,
     isTreatementFinish: false
   }
-]
+];
+
+export const getDiagnostic = (id: number) => {
+  return dbDiag.find((diag) => diag.id === id);
+}

@@ -31,9 +31,9 @@ import T45 from "./T45";
 import T46 from "./T46";
 import T47 from "./T47";
 import T48 from "./T48";
-import { teethDiagnostic } from "@/app/app/patients/consultation/[id]/data";
 import { cn } from "@/lib/utils";
 import styles from "./style.module.css";
+import { dbDiag } from "@/app/app/patients/consultation/[id]/data";
 
 export const teeth = {
   T11,
@@ -88,42 +88,41 @@ interface Props {
   name: keyof typeof teeth;
   width?: string;
   height?: string;
-  teethDiagnostic: (typeof teethDiagnostic)[0][];
+  teethDiagnostic: (typeof dbDiag)[0];
   teethName: string;
-  patientId: string;
 }
 
-function Teeth({
-  name,
-  width,
-  height,
-  teethDiagnostic,
-  teethName,
-  patientId,
-}: Props) {
+function Teeth({ name, width, height, teethDiagnostic, teethName }: Props) {
   const TeethSvg = teeth[name];
 
-  const teethMarker = teethDiagnostic.map((diagnostic, idx) => {
+  const teethMarker = teethDiagnostic.diagnostics.map((diagnostic, idx) => {
     // chech diagnostic made for each teeth.
-    if (diagnostic.patient === Number(patientId)) {
-      // if teeth has diagnostic then identify which teeth and display a marker to with it.
-      if (diagnostic.isDiagnosticated) {
-        for (const diag of diagnostic.diagnostics) {
-          if (teethName.includes(diag.teeth.toString())) {
-            return (
-              <div
-                key={diag.teeth + idx}
-                className={cn(
-                  "rounded-full w-4 h-4  justify-self-center",
-                  diag.treatement.status === "Finished"
-                    ? "bg-green"
-                    : "bg-yellow"
-                )}
-              ></div>
-            );
-          }
-        }
+    // if teeth has diagnostic then identify which teeth and display a marker to with it.
+    if (teethDiagnostic.isDiagnosticated) {
+      if (teethName.includes(diagnostic.teeth.toString())) {
+        return (
+          <div
+            key={diagnostic.teeth + idx}
+            className={cn(
+              "rounded-full w-4 h-4  justify-self-center",
+              diagnostic.treatement.status === "Finished"
+                ? "bg-green"
+                : "bg-yellow"
+            )}
+          ></div>
+        );
       }
+    }
+  });
+
+  let isTeethAbsent = false;
+
+  teethDiagnostic.diagnostics.forEach((diagnostic) => {
+    if (
+      teethName.includes(diagnostic.teeth.toString()) &&
+      diagnostic.isAbsent
+    ) {
+      isTeethAbsent = true;
     }
   });
 
@@ -133,6 +132,7 @@ function Teeth({
       key={name}
       className={cn(
         styles.teethContainer,
+        isTeethAbsent ? "bg-black" : "bg-light",
         "rounded-lg mx-1 transition-outline duration-150 ease-in"
       )}
     >
