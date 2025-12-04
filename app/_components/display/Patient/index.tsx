@@ -5,12 +5,18 @@ import {
   Mail,
   Pen,
   Phone,
+  Plus,
   Trash2,
   User,
 } from "lucide-react";
 import AppText from "../AppText";
 import { AppButton } from "@/components/ui/button";
 import Link from "next/link";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface Props {
   id: number;
@@ -71,18 +77,45 @@ function Patient(props: Props) {
         </AppText>
         <div className="flex gap-1 mt-1 lg:mt-0">
           <Link href={`patients/consultation/${id}`}>
-            <AppButton className="font-medium">
-              <Eye />
-            </AppButton>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <AppButton className="font-medium">
+                  <Eye />
+                </AppButton>
+              </TooltipTrigger>
+              <TooltipContent>Voir les consultations</TooltipContent>
+            </Tooltip>
+          </Link>
+          <Link href={`/app/rendez-vous/create/${id}`}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <AppButton variant="secondary">
+                  <Plus color="white" />
+                </AppButton>
+              </TooltipTrigger>
+              <TooltipContent>Creer un rendez-vous</TooltipContent>
+            </Tooltip>
           </Link>
           <Link href={`patients/edit/${id}`}>
-            <AppButton variant="outline" className="font-medium">
-              <Pen />
-            </AppButton>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <AppButton variant="outline" className="font-medium">
+                  <Pen />
+                </AppButton>
+              </TooltipTrigger>
+              <TooltipContent>Modifier</TooltipContent>
+            </Tooltip>
           </Link>
-          <AppButton variant="destructive" className="font-medium">
-            <Trash2 />
-          </AppButton>
+          <Link href="#">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <AppButton variant="destructive" className="font-medium">
+                  <Trash2 />
+                </AppButton>
+              </TooltipTrigger>
+              <TooltipContent>Supprimer</TooltipContent>
+            </Tooltip>
+          </Link>
         </div>
       </div>
     </div>

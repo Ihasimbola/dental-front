@@ -11,7 +11,7 @@ function ContentTitle(props: Props) {
 
   return (
     <div className="mb-0.5">
-      <AppText weight="semibold" size="lg">
+      <AppText weight="bold" size="lg">
         {title}
       </AppText>
       {description && (
