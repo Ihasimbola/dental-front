@@ -143,8 +143,13 @@ async function Page({ params }: { params: Promise<{ id: string }> }) {
             Diagnostics
           </AppText>
           <div className="flex flex-col gap-1 mt-2">
-            <DiagnosticItem diagName="Carie dentaire" />
-            <DiagnosticItem diagName="Malposition dentaire" />
+            {Array.from({ length: 5 }).map((_, idx) => (
+              <DiagnosticItem
+                diagName="Carie dentaire"
+                patientId={id}
+                key={"diagnostic-" + idx}
+              />
+            ))}
           </div>
           <Link href={`${id}/add-diagnostic`} className="mt-2 inline-block">
             <AppButton>
@@ -159,49 +164,17 @@ async function Page({ params }: { params: Promise<{ id: string }> }) {
             Traitements
           </AppText>
           <div className="mt-2 flex flex-col gap-2">
-            <TreatementItem
-              createdAt={new Date(Date.now())}
-              description="lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae."
-              finishedDate={new Date(Date.now())}
-              status="FINISHED"
-              treatementName="Couronne"
-            />
-
-            <TreatementItem
-              createdAt={new Date(Date.now())}
-              description="Description du Traitement 2"
-              finishedDate={new Date(Date.now())}
-              status="PENDING"
-              treatementName="Couronne"
-            />
-            <TreatementItem
-              createdAt={new Date(Date.now())}
-              description="Description du Traitement 2"
-              finishedDate={new Date(Date.now())}
-              status="PENDING"
-              treatementName="Couronne"
-            />
-            <TreatementItem
-              createdAt={new Date(Date.now())}
-              description="Description du Traitement 2"
-              finishedDate={new Date(Date.now())}
-              status="PENDING"
-              treatementName="Couronne"
-            />
-            <TreatementItem
-              createdAt={new Date(Date.now())}
-              description="Description du Traitement 2"
-              finishedDate={new Date(Date.now())}
-              status="PENDING"
-              treatementName="Couronne"
-            />
-            <TreatementItem
-              createdAt={new Date(Date.now())}
-              description="Description du Traitement 2"
-              finishedDate={new Date(Date.now())}
-              status="PENDING"
-              treatementName="Couronne"
-            />
+            {Array.from({ length: 7 }).map((_, idx) => (
+              <TreatementItem
+                createdAt={new Date(Date.now())}
+                description="lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae."
+                finishedDate={new Date(Date.now())}
+                status={idx % 2 === 0 ? "FINISHED" : "PENDING"}
+                treatementName="Couronne"
+                patientId={id}
+                key={"treatement-" + idx}
+              />
+            ))}
           </div>
           <Link href={`${id}/add-treatement`} className="mt-2 inline-block">
             <AppButton>

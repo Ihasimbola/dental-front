@@ -5,17 +5,34 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { AppButton } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface Props {
   title: string;
   name?: string;
   description?: string;
   patientName?: string;
+  designation?: string;
   designationPlaceholder: string;
+  isEditTreatement?: boolean;
 }
 
 function ModalForm(props: Props) {
-  const { title, description, patientName, designationPlaceholder } = props;
+  const {
+    title,
+    description,
+    patientName,
+    designationPlaceholder,
+    designation,
+    isEditTreatement,
+  } = props;
   const router = useRouter();
 
   return (
@@ -38,6 +55,7 @@ function ModalForm(props: Props) {
         <Input
           type="text"
           placeholder={designationPlaceholder}
+          defaultValue={designation || ""}
           className="min-w-[350px]"
         />
         <div className="mt-3 w-full">
@@ -53,6 +71,19 @@ function ModalForm(props: Props) {
             className="min-h-[100px] w-full mt-2"
           />
         </div>
+        {isEditTreatement && (
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Changer le status" />
+            </SelectTrigger>
+            <SelectGroup>
+              <SelectContent>
+                <SelectItem value="FINISHED">Termine</SelectItem>
+                <SelectItem value="PENDING">En Attente</SelectItem>
+              </SelectContent>
+            </SelectGroup>
+          </Select>
+        )}
         <div className="flex gap-2">
           <AppButton
             variant="destructive"
@@ -61,7 +92,7 @@ function ModalForm(props: Props) {
           >
             Annuler
           </AppButton>
-          <AppButton>{patientName ? "Modifier" : "Ajouter"}</AppButton>
+          <AppButton>{designation ? "Modifier" : "Ajouter"}</AppButton>
         </div>
       </div>
     </form>

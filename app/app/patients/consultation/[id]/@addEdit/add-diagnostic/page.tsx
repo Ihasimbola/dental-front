@@ -6,7 +6,7 @@ export default function Page() {
     <Modal>
       <ModalForm
         title="Ajouter un diagnostic"
-        description="C' est la description de la modal"
+        description=""
         patientName="Ihasina Rasolofondraibe"
         designationPlaceholder="designation du diagnostic. Ex: Carie dentaire..."
       />
