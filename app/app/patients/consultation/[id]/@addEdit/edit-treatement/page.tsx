@@ -1,7 +1,11 @@
 import ModalForm from "@/app/_components/common/ModalForm";
 import Modal from "@/app/_components/display/Modal";
 
-export default function Page() {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   return (
     <Modal>
       <ModalForm

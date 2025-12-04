@@ -1,7 +1,7 @@
 import AppText from "@/app/_components/display/AppText";
 import Badge from "@/app/_components/display/Badge";
 import Link from "next/link";
-import React from "react";
+import { Trash2 } from "lucide-react";
 
 interface Props {
   treatementName: string;
@@ -23,7 +23,13 @@ function TreatementItem(props: Props) {
   } = props;
 
   return (
-    <div className="border flex justify-between border-gray3 rounded-md gap-2 p-3">
+    <div className="border relative flex justify-between border-gray3 rounded-md gap-2 p-3 hover:pr-8 transition-pr duration-200">
+      <Link
+        href={`${patientId}/confirm-delete`}
+        className="absolute top-[18px] right-3.5 z-10 hover:cursor-pointer"
+      >
+        <Trash2 color="var(--color-red)" size="18" />
+      </Link>
       <div className="flex flex-col gap-8 flex-1">
         <Link href={`${patientId}/edit-treatement`}>
           <AppText weight="semibold" size="md">
@@ -39,7 +45,7 @@ function TreatementItem(props: Props) {
           day: "numeric",
         })}`}</AppText>
       </div>
-      <div className="flex flex-col justify-between flex-[0.2] items-end">
+      <div className="flex flex-col justify-between flex-[0.2] items-end relative z-20">
         <Badge status={status} variant={status} />
         {status === "FINISHED" && (
           <AppText className="italic text-right" weight="light">

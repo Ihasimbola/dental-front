@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Pen, Plus } from "lucide-react";
 
 interface Props {
   title: string;
@@ -86,13 +87,22 @@ function ModalForm(props: Props) {
         )}
         <div className="flex gap-2">
           <AppButton
-            variant="destructive"
+            variant="outline"
             onClick={() => router.back()}
             type="button"
           >
             Annuler
           </AppButton>
-          <AppButton>{designation ? "Modifier" : "Ajouter"}</AppButton>
+          <AppButton>
+            {designation ? (
+              <Pen color="white" size="20" />
+            ) : (
+              <Plus color="white" size="20" />
+            )}
+            <AppText color="white">
+              {designation ? "Modifier" : "Ajouter"}
+            </AppText>
+          </AppButton>
         </div>
       </div>
     </form>
