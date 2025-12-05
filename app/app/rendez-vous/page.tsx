@@ -89,13 +89,6 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="md:text-right mt-4">
-        <AppButton variant="default" className="hover:cursor-pointer">
-          <PlusIcon />
-          Nouveau Rendez-vous
-        </AppButton>
-      </div>
-
       {rdvs.map((rdv, idx) => (
         <RdvBlocList data={rdv.data} date={rdv.date} key={`rdv-${idx}`} />
       ))}

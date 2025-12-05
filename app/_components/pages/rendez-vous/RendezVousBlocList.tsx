@@ -21,6 +21,7 @@ export default function RdvBlocList(props: (typeof rdvs)[0]) {
             motif={rdv.motif}
             motifDesc={rdv.motifDesc}
             patient={rdv.patient}
+            id={idx.toString()}
             status={rdv.status as keyof typeof RDVStatusEnum}
           />
         ))}

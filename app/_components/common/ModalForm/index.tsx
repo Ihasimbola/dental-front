@@ -100,7 +100,7 @@ function ModalForm(props: Props) {
               <Plus color="white" size="20" />
             )}
             <AppText color="white">
-              {designation ? "Modifier" : "Ajouter"}
+              {designation ? "Sauvegarder" : "Ajouter"}
             </AppText>
           </AppButton>
         </div>

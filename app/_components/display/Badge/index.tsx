@@ -20,7 +20,7 @@ const badgeVariants = cva(
         FINISHED: "bg-green",
         CANCELED: "bg-red",
         UPCOMING: "bg-primary",
-        REPORTED: "bg-gray1",
+        REPORTED: "bg-secondary",
       },
     },
   }
