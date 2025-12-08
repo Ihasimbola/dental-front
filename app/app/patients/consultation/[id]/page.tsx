@@ -189,7 +189,7 @@ async function Page({ params }: { params: Promise<{ id: string }> }) {
         </div>
       </div>
       <div className="my-8 flex flex-col gap-2">
-        <Link href="#" className="self-end">
+        <Link href={`${id}/add-reglement`} className="self-end">
           <AppButton>
             <Plus size="16px" />
             <AppText color="white">Ajouter</AppText>
