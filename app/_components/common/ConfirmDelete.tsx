@@ -12,7 +12,7 @@ function ConfirmDelete({}: Props) {
 
   return (
     <div className="p-6 rounded-sm bg-slate-100">
-      <AppText>Êtes-vous sûr de vouloir supprimer ?</AppText>
+      <AppText>Êtes-vous sûr de vouloir supprimer?</AppText>
       <form className="flex gap-2 mt-2">
         <AppButton
           type="button"

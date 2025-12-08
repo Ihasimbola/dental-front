@@ -12,9 +12,9 @@ interface Props {
 function ModalContainer({ children, className }: Props) {
   const router = useRouter();
   return (
-    <div className="w-screen h-screen flex justify-center items-center fixed top-0 left-0 z-20 p-20">
+    <div className="w-screen h-screen flex justify-center items-center absolute top-0 left-0 z-20 p-20">
       <div
-        className="w-screen h-screen fixed top-0 left-0 bg-black/50 z-30"
+        className="w-screen h-screen absolute top-0 left-0 bg-black/50 z-30"
         onClick={() => router.back()}
       ></div>
       <div className="w-fit h-fit bg-white relatie z-40">{children}</div>
