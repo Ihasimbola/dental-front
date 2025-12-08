@@ -123,3 +123,7 @@ export const getReglement = (id?: number) => {
   }
   return reglements;
 }
+
+export function getReglementById(id: number) {
+  return reglements.find((reglement) => reglement.id === id);
+}

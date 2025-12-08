@@ -1,14 +1,4 @@
-import {
-  BoxIcon,
-  Eye,
-  House,
-  Mail,
-  Pen,
-  Phone,
-  Plus,
-  Trash2,
-  User,
-} from "lucide-react";
+import { Eye, House, Mail, Pen, Phone, Plus, Trash2, User } from "lucide-react";
 import AppText from "../AppText";
 import { AppButton } from "@/components/ui/button";
 import Link from "next/link";

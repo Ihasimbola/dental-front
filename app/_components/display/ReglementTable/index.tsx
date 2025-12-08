@@ -6,7 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import React from "react";
+import Link from "next/link";
 import AppText from "../AppText";
 import PayementStatus from "../PayementStatus";
 import { Pen, Trash2 } from "lucide-react";
@@ -90,7 +90,11 @@ function ReglementTable(props: Props) {
               )}
             </TableCell>
             <TableCell className="flex items-center gap-2">
-              <Pen size="16" />
+              <Link
+                href={`${reglement.patientId}/edit-reglement/${reglement.id}`}
+              >
+                <Pen size="16" />
+              </Link>
               <Trash2 color="red" size="16" />
             </TableCell>
           </TableRow>
