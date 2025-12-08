@@ -1,19 +1,23 @@
 import ContentContainer from "@/app/_components/common/ContentContainer";
 import ContentTitle from "@/app/_components/common/ContentTitle";
 import AppText from "@/app/_components/display/AppText";
-import Teeth, { teeth, teethPerQuadrant } from "@/app/_components/teeth";
+import Teeth, { teethPerQuadrant } from "@/app/_components/teeth";
 import { Plus, User } from "lucide-react";
-import { getDiagnostic } from "./data";
+import { getDiagnostic, getReglement } from "./data";
 import DiagnosticItem from "@/app/_components/pages/patients/consultation/DiagnosticItem";
 import TreatementItem from "@/app/_components/pages/patients/consultation/TreatementItem";
 import Link from "next/link";
 import { AppButton } from "@/components/ui/button";
+import ReglementTable, {
+  ReglementDataType,
+} from "@/app/_components/display/ReglementTable";
 
 type Props = {};
 
 async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const teethDiagnostic = getDiagnostic(Number(id))!;
+  const reglements: ReglementDataType[] = getReglement(+id);
 
   return (
     <ContentContainer>
@@ -131,7 +135,7 @@ async function Page({ params }: { params: Promise<{ id: string }> }) {
           <div className="flex gap-2 items-center">
             <div className="bg-black rounded-xs w-4 h-4"></div>
             <AppText weight="light" size="lg">
-              Dents arraché
+              Dents absentes
             </AppText>
           </div>
         </div>
@@ -183,6 +187,15 @@ async function Page({ params }: { params: Promise<{ id: string }> }) {
             </AppButton>
           </Link>
         </div>
+      </div>
+      <div className="my-8 flex flex-col gap-2">
+        <Link href="#" className="self-end">
+          <AppButton>
+            <Plus size="16px" />
+            <AppText color="white">Ajouter</AppText>
+          </AppButton>
+        </Link>
+        <ReglementTable data={reglements} />
       </div>
     </ContentContainer>
   );
