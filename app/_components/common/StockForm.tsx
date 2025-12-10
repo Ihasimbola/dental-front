@@ -5,48 +5,79 @@ import AppText from "../display/AppText";
 import { AppButton } from "@/components/ui/button";
 import { ArrowLeft, Pen, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
+import type { Stock } from "../display/StockTable";
 
 interface Props {
-  isEdit?: boolean;
-  designation?: string;
-  fournisseur?: string;
-  quantity?: number;
-  price?: number;
+  data?: Stock;
 }
 
 export default function StockForm(props: Props) {
-  const { designation, fournisseur, isEdit, price, quantity } = props;
+  const data = props?.data;
   const router = useRouter();
 
   return (
     <form action="" className="p-4 rounded-sm bg-slate-100">
       <div className="p-4 rounded-md bg-white shadow-md mb-6">
         <AppText as="h1" size="xl" weight="bold">
-          {isEdit ? `Editer le stock` : "Ajouter un stock"}
+          {data?.id ? `Editer le stock` : "Ajouter un stock"}
         </AppText>
       </div>
       <div className="flex flex-col gap-3 p-4 items-start bg-white shadow-md rounded-md">
         <div className="flex flex-col gap-3 min-w-[450px]">
-          <Input
-            type="text"
-            placeholder="Designation..."
-            defaultValue={designation || ""}
-          />
-          <Input
-            type="text"
-            placeholder="Fournisseur..."
-            defaultValue={fournisseur || ""}
-          />
-          <Input
-            type="number"
-            placeholder="Quantité..."
-            defaultValue={quantity || 0}
-          />
-          <Input
-            type="number"
-            placeholder="Prix..."
-            defaultValue={price || 0}
-          />
+          <div>
+            <label htmlFor="">
+              <AppText weight="semibold">Designation</AppText>
+            </label>
+            <Input
+              type="text"
+              placeholder="Designation..."
+              defaultValue={data?.designation || ""}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <label htmlFor="">
+              <AppText weight="semibold">Fournisseur</AppText>
+            </label>
+            <Input
+              type="text"
+              placeholder="Fournisseur..."
+              defaultValue={data?.fournisseur || ""}
+              className="mt-1"
+            />
+          </div>
+          {data?.id && (
+            <div>
+              <label htmlFor="">
+                <AppText weight="semibold">Retirer du stock</AppText>
+              </label>
+              <Input type="number" placeholder="Quantité..." defaultValue={0} />
+            </div>
+          )}
+          <div>
+            <label htmlFor="">
+              <AppText weight="semibold">Quantité actuelle</AppText>
+            </label>
+            <div>
+              <Input type="number" defaultValue={data?.price || 0} />
+            </div>
+          </div>
+          {data?.id && (
+            <div>
+              <label htmlFor="">
+                <AppText weight="semibold">Ajouter du stock</AppText>
+              </label>
+              <Input type="number" defaultValue={0} />
+            </div>
+          )}
+          <div>
+            <label htmlFor="">
+              <AppText weight="semibold">Prix d' achat</AppText>
+            </label>
+            <div>
+              <Input type="number" defaultValue={data?.price || 0} />
+            </div>
+          </div>
         </div>
         <div className="flex gap-3 mt-4">
           <AppButton
@@ -58,7 +89,7 @@ export default function StockForm(props: Props) {
             Annuler
           </AppButton>
           <AppButton type="submit">
-            {isEdit ? (
+            {data?.id ? (
               <>
                 <Pen color="white" />
                 Sauvegarder

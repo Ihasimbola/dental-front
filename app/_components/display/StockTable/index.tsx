@@ -72,7 +72,7 @@ function StockTable({ data, className }: Props) {
               <AppText>{stock.price}</AppText>
             </TableCell>
             <TableCell className="flex gap-4 items-center justify-start">
-              <Link href="">
+              <Link href={`stocks/edit/${stock.id}`}>
                 <Pen color="var(--color-primary)" size="16" />
               </Link>
               <Link href="">
