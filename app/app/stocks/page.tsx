@@ -16,7 +16,7 @@ export default function Page() {
         title="Stocks"
         description="Toutes les informations concernants votre stocks."
       />
-      <div className="lg:flex lg:justify-between lg:items-center">
+      <div className="lg:flex lg:justify-between lg:items-center mt-2">
         <form action="" className="mt-3 lg:mt-0 min-w-[50%]">
           <div className="relative">
             <Search
