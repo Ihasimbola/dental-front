@@ -75,7 +75,7 @@ function StockTable({ data, className }: Props) {
               <Link href={`stocks/edit/${stock.id}`}>
                 <Pen color="var(--color-primary)" size="16" />
               </Link>
-              <Link href="">
+              <Link href={`stocks/delete/${stock.id}`}>
                 <Trash2 color="var(--color-red)" size="16" />
               </Link>
             </TableCell>
