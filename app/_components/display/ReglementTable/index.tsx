@@ -93,7 +93,7 @@ function ReglementTable(props: Props) {
               <Link
                 href={`${reglement.patientId}/edit-reglement/${reglement.id}`}
               >
-                <Pen size="16" />
+                <Pen size="16" color="var(--color-primary)" />
               </Link>
               <Trash2 color="red" size="16" />
             </TableCell>
